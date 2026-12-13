@@ -2,7 +2,7 @@ module github.com/apv022/muhssg
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
