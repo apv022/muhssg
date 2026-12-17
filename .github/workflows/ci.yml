@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -76,3 +77,15 @@ jobs:
             echo "install.sh accepted a bad checksum"; exit 1
           fi
           test ! -e "$RUNNER_TEMP/bad/muhssg"
+  security:
+    uses: ./.github/workflows/security.yml
+  release:
+    needs: [test, install-script, security]
+    if: github.event_name != 'pull_request' && github.repository == 'apv022/muhssg' && github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    uses: ./.github/workflows/release.yml
