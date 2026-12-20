@@ -35,7 +35,7 @@ jobs:
           VERSION: ${{ steps.plan.outputs.version }}
         run: bash .github/build-release.sh
       - if: steps.plan.outputs.version
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: packages
           path: out/*
@@ -54,7 +54,7 @@ jobs:
       VERSION: ${{ needs.build.outputs.version }}
       LATEST: ${{ needs.build.outputs.latest }}
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: packages
           path: out
